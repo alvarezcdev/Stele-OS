@@ -1,10 +1,10 @@
 /*
- * kernel.c - El kernel mas pequeno posible que imprime lineas de texto.
+ * kernel.c - PRIMER KERNEL DE STELE-OS
  *
- * Un kernel es el primer programa que se ejecuta cuando el computador
- * arranca. No hay sistema operativo debajo: no existen printf, ni archivos,
- * ni nada. Para escribir en pantalla hay que escribir directamente en la
- * memoria de video.
+ * 
+ * 
+ * 
+ * 
  *
  * Este archivo tiene 4 partes:
  *   1. El "encabezado Multiboot": una etiqueta que dice "soy un kernel".
@@ -36,7 +36,7 @@ struct multiboot_header {
     uint32_t checksum;
 };
 
-/* La seccion ".multiboot" la coloca primero el archivo linker.ld */
+
 __attribute__((section(".multiboot"), used))
 static const struct multiboot_header cabecera = {
     MULTIBOOT_MAGIC,
@@ -195,13 +195,13 @@ void kernel_main(void)
     escribir_caracter('\n');
 
     poner_color(BLANCO, NEGRO);
-    imprimir_linea("Hola! Este texto lo escribe un kernel, sin sistema operativo debajo.");
-    imprimir_linea("Cada letra se guarda directo en la memoria de video (direccion 0xB8000).");
-    imprimir_linea("Una linea nueva es solo mover la posicion de escritura a la siguiente fila.");
+    imprimir_linea("Hola! BIENVENIDO A STELE OS");
+    imprimir_linea("GRACIAS POR PREFERIRNOS");
+    imprimir_linea("DESAROLLADO POR SAUL ALVAREZ");
     escribir_caracter('\n');
 
     poner_color(AMARILLO, NEGRO);
-    imprimir_linea("Ahora imprimo lineas numeradas con un bucle:");
+    imprimir_linea("CARGANDO.......");
 
     poner_color(CIAN_CLARO, NEGRO);
     for (unsigned int i = 1; i <= 10; i++) {
@@ -213,5 +213,5 @@ void kernel_main(void)
 
     escribir_caracter('\n');
     poner_color(ROSA, NEGRO);
-    imprimir_linea("Fin. El procesador queda detenido (instruccion hlt).");
+    imprimir_linea("FIN DE LA PRESENTACION. SEGUIMOS TRABAJANDO PARA BRINDARTE UN MEJOR SERVICIO");
 }
