@@ -166,12 +166,12 @@ void kernel_main(void)
     limpiar_pantalla();
 
     poner_color(VERDE_CLARO, NEGRO);
-    imprimir_linea("=== Mi primer kernel ===");
+    imprimir_linea("=== STELE OS ===");
     escribir_caracter('\n');
 
     poner_color(BLANCO, NEGRO);
     imprimir_linea("Hola! BIENVENIDO A STELE OS");
-    imprimir_linea("GRACIAS POR PREFERIRNOS");
+    imprimir_linea("GRACIAS POR CONTRATARNOS Y CONFIAR EN NOSOTROS");
     imprimir_linea("DESAROLLADO POR SAUL ALVAREZ");
     escribir_caracter('\n');
 
@@ -188,5 +188,5 @@ void kernel_main(void)
 
     escribir_caracter('\n');
     poner_color(ROSA, NEGRO);
-    imprimir_linea("FIN DE LA PRESENTACION. SEGUIMOS TRABAJANDO PARA BRINDARTE UN MEJOR SERVICIO");
+    imprimir_linea("FIN. SEGUIMOS TRABAJANDO PARA BRINDARTE UN MEJOR SERVICIO...");
 }
