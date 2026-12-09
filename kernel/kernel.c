@@ -1,32 +1,7 @@
-/*
- * kernel.c - PRIMER KERNEL DE STELE-OS
- *
- * 
- * 
- * 
- * 
- *
- * Este archivo tiene 4 partes:
- *   1. El "encabezado Multiboot": una etiqueta que dice "soy un kernel".
- *   2. El punto de entrada (_start): prepara la pila y llama a kernel_main.
- *   3. Un mini "driver" de pantalla: escribe letras en la memoria de video.
- *   4. kernel_main: el programa en si, que imprime las lineas.
- */
 
 #include <stddef.h>
 #include <stdint.h>
 
-/* ------------------------------------------------------------------ */
-/* PARTE 1: Encabezado Multiboot                                      */
-/* ------------------------------------------------------------------ */
-/*
- * Multiboot es un estandar. Los cargadores de arranque (GRUB, QEMU...)
- * buscan estos tres numeros en los primeros 8 KB del archivo. Si los
- * encuentran, saben que el archivo es un kernel y lo cargan en memoria.
- *
- * La suma de los tres numeros debe dar 0, por eso el checksum es
- * "menos (magic + flags)".
- */
 #define MULTIBOOT_MAGIC 0x1BADB002
 #define MULTIBOOT_FLAGS 0x00000000
 
