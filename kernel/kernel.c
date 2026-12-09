@@ -1,32 +1,7 @@
-/*
- * kernel.c - El kernel mas pequeno posible que imprime lineas de texto.
- *
- * Un kernel es el primer programa que se ejecuta cuando el computador
- * arranca. No hay sistema operativo debajo: no existen printf, ni archivos,
- * ni nada. Para escribir en pantalla hay que escribir directamente en la
- * memoria de video.
- *
- * Este archivo tiene 4 partes:
- *   1. El "encabezado Multiboot": una etiqueta que dice "soy un kernel".
- *   2. El punto de entrada (_start): prepara la pila y llama a kernel_main.
- *   3. Un mini "driver" de pantalla: escribe letras en la memoria de video.
- *   4. kernel_main: el programa en si, que imprime las lineas.
- */
 
 #include <stddef.h>
 #include <stdint.h>
 
-/* ------------------------------------------------------------------ */
-/* PARTE 1: Encabezado Multiboot                                      */
-/* ------------------------------------------------------------------ */
-/*
- * Multiboot es un estandar. Los cargadores de arranque (GRUB, QEMU...)
- * buscan estos tres numeros en los primeros 8 KB del archivo. Si los
- * encuentran, saben que el archivo es un kernel y lo cargan en memoria.
- *
- * La suma de los tres numeros debe dar 0, por eso el checksum es
- * "menos (magic + flags)".
- */
 #define MULTIBOOT_MAGIC 0x1BADB002
 #define MULTIBOOT_FLAGS 0x00000000
 
@@ -36,7 +11,7 @@ struct multiboot_header {
     uint32_t checksum;
 };
 
-/* La seccion ".multiboot" la coloca primero el archivo linker.ld */
+
 __attribute__((section(".multiboot"), used))
 static const struct multiboot_header cabecera = {
     MULTIBOOT_MAGIC,
@@ -191,17 +166,17 @@ void kernel_main(void)
     limpiar_pantalla();
 
     poner_color(VERDE_CLARO, NEGRO);
-    imprimir_linea("=== Mi primer kernel ===");
+    imprimir_linea("=== STELE OS ===");
     escribir_caracter('\n');
 
     poner_color(BLANCO, NEGRO);
-    imprimir_linea("Hola! Este texto lo escribe un kernel, sin sistema operativo debajo.");
-    imprimir_linea("Cada letra se guarda directo en la memoria de video (direccion 0xB8000).");
-    imprimir_linea("Una linea nueva es solo mover la posicion de escritura a la siguiente fila.");
+    imprimir_linea("Hola! BIENVENIDO A STELE OS");
+    imprimir_linea("GRACIAS POR CONTRATARNOS Y CONFIAR EN NOSOTROS");
+    imprimir_linea("DESAROLLADO POR SAUL ALVAREZ");
     escribir_caracter('\n');
 
     poner_color(AMARILLO, NEGRO);
-    imprimir_linea("Ahora imprimo lineas numeradas con un bucle:");
+    imprimir_linea("CARGANDO.......");
 
     poner_color(CIAN_CLARO, NEGRO);
     for (unsigned int i = 1; i <= 10; i++) {
@@ -213,5 +188,5 @@ void kernel_main(void)
 
     escribir_caracter('\n');
     poner_color(ROSA, NEGRO);
-    imprimir_linea("Fin. El procesador queda detenido (instruccion hlt).");
+    imprimir_linea("FIN. SEGUIMOS TRABAJANDO PARA BRINDARTE UN MEJOR SERVICIO...");
 }

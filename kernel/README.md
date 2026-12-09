@@ -1,4 +1,4 @@
-# Kernel básico que imprime líneas de texto
+# Primeros avances y pruebas del Kernel, por el momento imprime líneas de texto
 
 Un kernel mínimo para entender **qué pasa cuando un computador arranca**. Imprime varias líneas en colores y se detiene.
 Está escrito en **C** (con 8 líneas de ensamblador) y comentado para leerse de arriba hacia abajo.
