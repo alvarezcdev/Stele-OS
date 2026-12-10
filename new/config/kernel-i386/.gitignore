@@ -1,7 +1,0 @@
-*.o
-*.bin
-*.elf
-*.iso
-*.d
-*.log
-isodir/
